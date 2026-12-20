@@ -1,6 +1,6 @@
 # Chladni art generator: design decisions
 
-Status: brainstorming. No code yet.
+Status: design phase. Agent plan written, not yet deployed. No code yet.
 
 ## Decided
 
@@ -13,6 +13,8 @@ Status: brainstorming. No code yet.
 - **Edge condition:** LibreTexts shear model, `∂ψ/∂n = 0` on the edges. A free-edge model for a real steel plate is a possible later change.
 - **Sand rendering:** each pixel is a sand-density proxy, dark near nodal lines where `|ψ|` is near zero. Individual grains are not simulated.
 - **Output:** 5 PNG tiles per song, then one strip PNG from a chosen layout.
+- **Reference pitch:** 432 Hz (A4 = 432) for beta testing. Input audio is measured against it. We map ratios, not absolute Hz, so this sets the reference and does not change the physics.
+- **Approval gate:** the orchestrator shows the full change list and waits for the user's approval before any code is pushed or deployed.
 - **Layouts to offer:**
   - horizontal
   - vertical
@@ -21,6 +23,16 @@ Status: brainstorming. No code yet.
 ## Assumed (say so if you disagree)
 
 - When a song has more than 5 structural sections, keep the 4 strongest boundaries and merge the rest. Segments will not be equal in length.
+- **Stack:** plain HTML, CSS, and JavaScript, with the Web Audio API for decoding and FFT. No Next.js, since the app is client-side with drag and drop.
+- **Beta scope:** upload, five structural segments, five sand tiles, the three layouts, and PNG export.
+- **Code location:** branch `claude/tender-curie-l1g7jo`.
+
+## Agent plan (for review, not deployed)
+
+- **Orchestrator:** owns the plan, sequences the agents, and reports to the user. It shows the full change list and waits for approval before pushing or deploying.
+- **Physics agent:** reads only `sources/Chladni-plates/`. It gives the equations, the engineering basis, and the mapping from each equation to the simulator. It reviews the code after both coders finish.
+- **Coding agents A and B:** each writes code from the physics agent's spec and the agreed workflow.
+- **Review loop:** coders → physics review → orchestrator summary → user approval.
 
 ## Open
 
