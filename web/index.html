@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="claude:search" content="Chladni plate generator: upload an MP3 or WAV and get five sand patterns as transparent PNGs, single tiles or a double-chain, horizontal or vertical strip.">
+  <title>Chladni Visualization Generator</title>
+  <style>
+    :root { color-scheme: light; }
+    body { background: #fff; color: #000; font-family: system-ui, sans-serif; margin: 16px; }
+    #tiles { display: flex; flex-wrap: wrap; gap: 12px; }
+    #tiles figure { margin: 0; }
+    #tiles canvas { width: 180px; height: 180px; display: block; border: 1px solid #ccc; }
+    #strip canvas { display: block; max-width: 100%; max-height: 85vh; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <p><input id="file" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav"></p>
+  <p id="status" role="status">Choose an MP3 or WAV file.</p>
+  <p id="controls" hidden>
+    <label>Layout
+      <select id="layout">
+        <option value="double-chain">Double-chain</option>
+        <option value="horizontal">Horizontal</option>
+        <option value="vertical">Vertical</option>
+      </select>
+    </label>
+    <button id="export-strip" type="button">Export PNG</button>
+  </p>
+  <div id="strip"></div>
+  <div id="tiles"></div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/plate.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
